@@ -74,6 +74,6 @@ Consult that independent interface review for extra polish on **any user interfa
 - **How:** run the review through the ordered chain above. A panel that counted agy as a member must be rebuilt without it, not reported as degraded because agy failed.
 - **Scope:** the reviewer must not touch backend, APIs, or business logic. View layer only (widgets, layout, chrome). TUI view code is in scope; Go/Rust/C services, APIs, and domain logic are not.
 - **Not a substitute:** Keyboard-first behavior, help (`?`), SIGWINCH, and evidence remain required. The model review is extra refinement, not a replacement for tests or evidence.
-- **Theme family:** CloudBSD/REVYTECH. Do not invent a competing palette.
+- **Theme family:** CloudBSD/REVYTECH tokens by default; official optional themes Miami Cyberpunk and HackMiami use the xterm-256 mappings and requirements in `Web-User-Interfaces/WEBUI.md` section 6 (also mirrored in the `cloudbsd-brand` / `hackmiami-branding` skills, revytechinc/skills). No ad-hoc palettes.
 
 This is the same single law as in `AGENTS.md` rule 28, `Web-User-Interfaces/WEBUI.md`, and `Desktop/DESKTOP.md`.

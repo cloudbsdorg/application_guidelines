@@ -95,6 +95,86 @@ Angular + Tailwind UIs MUST use these tokens, taken from live CSS. Do not invent
 Put tokens in Tailwind theme config (`colors`, `fontFamily`), not ad-hoc hex in templates.
 Screenshots stored as evidence MUST look like those sites, not a generic admin theme.
 
+### Official optional themes
+
+The default chrome stays CloudBSD/REVYTECH. The ONLY additional official palettes allowed are **Miami Cyberpunk** and **HackMiami**; a UI MAY offer those two as selectable themes; no ad-hoc palettes. This section is the canonical token table in these guidelines; the installed skills `cloudbsd-brand` and `hackmiami-branding` (revytechinc/skills: `skills/cloudbsd-brand/SKILL.md` and `skills/hackmiami-branding/SKILL.md`) mirror it for agents.
+
+#### Miami Cyberpunk
+
+Contrast minima are measured against `elevated`, the least favourable of the three grounds (`#070312`, `#120a2a`, `#1b1140`).
+
+| Token | Hex | Used for | Min contrast vs elevated |
+|-------|-----|----------|----------------|
+| ground | `#070312` | page background | background |
+| surface | `#120a2a` | panels, cards | background |
+| elevated | `#1b1140` | raised surfaces, menus, dialogs | background |
+| border | `#2d1e5c` | DECORATIVE hairlines only; never the sole control edge | 1.2-1.4:1 |
+| violet | `#9d84ff` | control borders, inputs, menu outlines, panel boundaries, links | 5.98:1 |
+| neon cyan | `#00e5ff` | primary highlight and focus ring | 11.37:1 |
+| hot magenta | `#ff2d95` | secondary / CTA | 5.05:1 |
+| sunset orange | `#ff8735` | accent | 7.30:1 |
+| text | `#f8f4ff` | body text | 16.14:1 |
+| muted | `#b8a9d9` | secondary text | 8.09:1 |
+| error | `#ff6b81` | error text and state | 6.39:1 |
+| success | `#4ade80` | success text and state | 10.04:1 |
+| warning | `#ffd166` | warning text and state | 12.13:1 |
+
+- **Fonts:** Oxanium display; Inter UI and body. Fonts are self-hosted WOFF2 files vendored in the product repo with their SIL OFL license files; no `fonts.googleapis.com` / `fonts.gstatic.com` link at runtime, CSP `font-src 'self'`.
+- **Motifs:** neon art-deco geometry, sunset/ocean horizon with palm silhouettes, subtle scanline/CRT.
+- **Glow:** only on accents and borders, never on body text.
+- **Panel boundaries:** cards, menus and dialogs use `violet` or a non-decorative elevation shadow for their edge; the decorative `border` token is never the sole panel or control edge.
+- **Ownership and source:** owner-defined REVYTECH official theme (Mark LaPointe, 2026-12-31), no external site; tokens owned by `cloudbsd-brand` (`skills/cloudbsd-brand/SKILL.md`) and mirrored here, with this section as law. Re-check against this table and the contrast numbers.
+- **Replaced token:** the old electric violet `#7a5cff` is replaced by `violet` `#9d84ff` (single token for links and control borders) because it failed AA on surface/elevated; never reintroduce `#7a5cff`.
+
+#### HackMiami
+
+Contrast minima are measured against `elevated`, the least favourable of the three grounds (`#000`, `#0b0b0b`, `#14171d`).
+
+| Token | Hex | Used for | Min contrast vs elevated |
+|-------|-----|----------|----------------|
+| ground | `#000` | page background | background |
+| surface | `#0b0b0b` | panels, cards | background |
+| elevated | `#14171d` | raised surfaces, menus, dialogs | background |
+| border | `#21252d` | DECORATIVE hairlines only; never the sole control edge | 1.17-1.37:1 |
+| control-border | `#ffa15c` | inputs, menu outlines, control boundaries, panel boundaries | 8.98:1 |
+| text | `#ffffff` | body text | 17.95:1 |
+| muted | `#8a8a8a` | secondary text | 5.20:1 |
+| accent | `#ff8735` | CTA, links | 7.49:1 |
+| accent-bright | `#ffa15c` | hover, control border | 8.98:1 |
+| accent-glow | `#ffb37a` | illustration glow | 10.24:1 |
+| focus | `#ffb37a` | focus ring | 10.24:1 |
+| accent-dim | `#d9691f` | secondary accent | 5.12:1 |
+| HM orange | `#f47c20` | wordmark / brand illustration fill | illustration fill |
+| demon orange | `#ff7900` | demon illustration only | illustration fill |
+| logo orange | `#f48b00` | logo asset fill | illustration fill |
+| error | `#ff6b6b` | error text and state | 6.47:1 |
+| success | `#6ee7a8` | success text and state | 11.67:1 |
+| warning | `#ffd166` | warning text and state | 12.45:1 |
+
+- **Fonts:** Oxanium display; Sora body. Self-hosted WOFF2 files vendored in the product repo with their SIL OFL license files; no `fonts.googleapis.com` / `fonts.gstatic.com` link at runtime, CSP `font-src 'self'`.
+- **Ownership and source:** HackMiami tokens and assets are owned by `hackmiami-branding` (`skills/hackmiami-branding/SKILL.md`) and mirrored here; https://hackmiami.cloudbsd.ai is authoritative for asset bytes/URLs and corroborates the palette, https://hackmiami.com corroborates the accent (`#ff8735`). Where the live site disagrees with this section, this section wins and the site is stale; report the mismatch. Hex fills for brand art (`#f47c20`, `#ff7900`, `#f48b00`) are provenance only: never recolor the vendored PNGs.
+
+#### HackMiami assets and scope
+
+- **Official demon:** https://hackmiami.cloudbsd.ai/brand/beastie-hugs-hm.png (720x720, 465022 bytes, sha256 `0caca6594dfe871774d64bbb23302c70d57cd7987b57fd3f91654a876472bf91`, black + `#ff7900` beastie/devil hugging the HM mark). Decorative illustration only (alt="" aria-hidden where ornamental), on EFI/framebuffer/large theme surfaces.
+- **Official product-header/web wordmark asset:** https://hackmiami.cloudbsd.ai/brand/logo.png (256x256, 36406 bytes, sha256 `07ef148b59b102e31e159790c05cbc40e3c7861d3123a0a3d4a874f02fb0d44f`).
+- **Circular HM logo for BIOS/text-mode:** from cloudbsd-desktop `profiles/hackmiami/branding/logos/logo.png`.
+- Never redraw, recolor, or substitute any of them.
+- Graphics surfaces (web, EFI/framebuffer/GOP): official wordmark image only (never a styled text stand-in), carrying the accessible name `alt="HackMiami"`; the demon is decorative and uses `alt=""` / `aria-hidden="true"` where ornamental. Legacy VGA text-mode uses the plain wordmark as text (the one exception to the image-only rule; no image or alt exists there); the circular HM logo is for BIOS/framebuffer text-mode ASCII splash, not a PNG in VGA text mode.
+- **Year mark:** written literally as `%27` (percent sign then 27; see `hackmiami-branding`), never `'27`, `` `27 `` or a bare 27. When rendered as text, it is presentational: mark it `aria-hidden="true"` and expose the lockup with an accessible name such as `aria-label="HackMiami 2027"`; the literal `%27` must never appear in an accessible name.
+- **Vendoring:** vendor the PNGs into the product repo (for example `assets/brand/`) and ship them locally, verifying the sha256 values above at build time; runtime fetches from hackmiami.cloudbsd.ai are forbidden and the URLs are provenance only. Brand art is owned by HackMiami and vendored with permission; fonts are SIL OFL with license files.
+- **Scope:** these asset and wordmark rules apply ONLY to HackMiami-branded products/pages. Any product may offer the HackMiami palette as a theme without the demon or wordmark assets.
+- **Product brand wins:** where rule 29 applies (login product brand), the product brand wins, and a selected theme never overrides the containing product's brand or wordmark.
+
+#### Requirements by surface
+
+- **Web UI:** WCAG 2.1 AA (4.5:1 text, 3:1 UI components and focus), desktop and mobile, visible focus, `prefers-reduced-motion` honored (glow and scanline stop), tokens in the Tailwind theme config, accessible names on brand images.
+- **TUI:** default CloudBSD/REVYTECH. The official optional themes use these xterm-256 mappings, and contrast must be kept; no WCAG-web or responsive claims apply to a TUI.
+  - HackMiami: ground 16, surface 232, elevated 234, border 235 (decorative), text 231, muted 245, accent 209, control-border 215, focus 216, accent-dim 166, error 203, success 79, warning 221.
+  - Miami Cyberpunk: ground 232, surface 234, elevated 235, border 237 (decorative), violet control-border/link 141, focus 51, text 231, muted 146, cyan 45, magenta 198, sunset orange 209, error 204, success 78, warning 221.
+  - Default CloudBSD/REVYTECH TUI: ground 234, text 231, accent 25, error 203, success 79 (keep contrast; brand blue `#00529B` has no exact xterm-256 equivalent, so a TUI carries the brand by name).
+- **Firmware (BIOS/EFI/framebuffer):** asset placement only, as above; no WCAG or responsive requirements.
+
 ## 7. Extra UI refinement through a gateway model (LAW)
 
 **Never use agy (Antigravity CLI) for anything: not as a review voice, not as a fallback, not as a coding agent (owner order, repeated many times; restated 2026-11-10 2:51 AM CT).** The ordered chain is: a gateway model at `https://llm.cloudbsd.org/v1` (for example `dgx/minimax` or `dgx/default`); if that model or the gateway is unavailable, another live gateway model; then Ollama Cloud; then free models through the `opencode-free-model-shim`. Never agy.
@@ -104,7 +184,7 @@ Consult that independent interface review for extra polish on **any user interfa
 - **How:** run the review through the ordered chain above. A panel that counted agy as a member must be rebuilt without it, not reported as degraded because agy failed.
 - **Scope:** the reviewer must not touch backend, APIs, or business logic. View layer only (CSS, components, widgets, layout, chrome).
 - **Not a substitute:** Playwright + visible text + theme tokens remain required. The model review is extra refinement, not a replacement for tests or evidence.
-- **Theme stays CloudBSD/REVYTECH:** navy `#001a33` / `#002a55` / `#013a73`, blue `#0066cc` / `#004a99`, cyan accent `#00d4ff`, light `#f8fafc`, Outfit headings, Inter body, CloudBSD brand blue `#00529B`. Do not invent a new palette.
+- **Theme stays CloudBSD/REVYTECH by default:** navy `#001a33` / `#002a55` / `#013a73`, blue `#0066cc` / `#004a99`, cyan accent `#00d4ff`, light `#f8fafc`, Outfit headings, Inter body, CloudBSD brand blue `#00529B`. The official optional themes are Miami Cyberpunk and HackMiami (see [Official optional themes](#official-optional-themes)); a selected theme never overrides the product brand; no ad-hoc palettes.
 
 This is the same single law as in `AGENTS.md` rule 28, `TUI/TUI.md`, and `Desktop/DESKTOP.md`.
 
